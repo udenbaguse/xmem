@@ -2,6 +2,7 @@
   "name": "xmem",
   "version": "0.1.0",
   "description": "Local-first cross-agent CLI memory handoff tool for Antigravity and Codex",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "xmem": "./dist/cli.js"
@@ -11,7 +12,10 @@
     ".": "./dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/src/**",
+    "!dist/tests/**",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=20.0.0"

@@ -2,6 +2,8 @@
 
 `xmem` adalah alat baris perintah (CLI) berbasis Node.js & TypeScript ESM yang berjalan 100% lokal tanpa server (*daemon*) dan tanpa *runtime dependency* eksternal untuk menyimpan, meringkas, dan memindahkan konteks pengerjaan proyek antar AI coding agent (**Antigravity** ↔ **Codex**).
 
+> Ingin ikut berkontribusi? Lihat alur lengkapnya di [Panduan Kontributor (`contributor.md`)](contributor.md) · Riwayat rilis: [CHANGELOG.md](CHANGELOG.md).
+
 ---
 
 ## Mengapa `xmem`?
@@ -20,34 +22,44 @@
 
 ---
 
-## Instalasi & Build Lokal
+## Instalasi & Cara Menjalankan
+
+`xmem` adalah alat CLI (*developer tooling*), jadi **tidak** perlu dimasukkan ke `dependencies` aplikasi. Pilih salah satu cara berikut:
+
+### 1. Langsung via `npx` (Direkomendasikan)
+Tanpa perlu instalasi permanen, cocok untuk proyek apa pun (Node.js maupun non-Node.js):
 
 ```bash
-npm install
-npm run build
+npx xmem --help
+npx xmem init
 ```
 
-Untuk memeriksa bantuan CLI langsung dari hasil build:
+### 2. Install Global
+Cocok untuk pemakaian pribadi lintas repositori agar bisa mengetik `xmem` langsung tanpa awalan `npx`:
 
 ```bash
-node ./dist/cli.js --help
-```
-
-Atau jalankan melalui `npx` / tautan lokal (`npm link`):
-
-```bash
-npm link
+npm install -g xmem
 xmem --help
+```
+
+### 3. Install sebagai `devDependencies` (untuk Tim Proyek Node.js)
+Cocok bila tim ingin mengunci versi `xmem` di `package.json` proyek:
+
+```bash
+npm install -D xmem
+npx xmem init
 ```
 
 ---
 
 ## Alur Kerja Cepat (*Quick Start*)
 
+> Jika sudah menginstall secara global (`npm install -g xmem`), kamu bisa menyingkat `npx xmem` menjadi `xmem`.
+
 ### 1. Inisialisasi di proyek target
 
 ```bash
-xmem init
+npx xmem init
 ```
 
 Perintah ini membuat struktur:
@@ -62,18 +74,18 @@ Perintah ini membuat struktur:
 
 ```bash
 # Ekstrak sesi Antigravity + status Git + catatan fokus manual
-xmem save -a antigravity -m "Lanjutkan verifikasi HMAC SHA-256"
+npx xmem save -a antigravity -m "Lanjutkan verifikasi HMAC SHA-256"
 
 # Simpan konteks sesi Codex sekaligus dokumentasi fitur tim (.xmem/features/<slug>.md)
-xmem save -a codex --feature
+npx xmem save -a codex --feature
 # atau dengan nama fitur eksplisit:
-xmem save -a codex -f payment-webhook -m "Selesaikan validasi signature"
+npx xmem save -a codex -f payment-webhook -m "Selesaikan validasi signature"
 ```
 
 ### 3. Cek status memori & *Git drift* (`status`)
 
 ```bash
-xmem status
+npx xmem status
 ```
 
 Menampilkan branch aktif, `HEAD` commit, waktu & agent penyimpanan terakhir, estimasi token vs `tokenBudget`, status *Git drift* (file berubah/bertambah sejak `save` terakhir), serta daftar fitur di `.xmem/features/`.
@@ -82,16 +94,16 @@ Menampilkan branch aktif, `HEAD` commit, waktu & agent penyimpanan terakhir, est
 
 ```bash
 # Salin handoff prompt ke clipboard sistem secara default
-xmem load -a codex
+npx xmem load -a codex
 
 # Cetak langsung ke terminal (stdout)
-xmem load -a codex --stdout
+npx xmem load -a codex --stdout
 
 # Sertakan isi penuh fitur tambahan tertentu (dapat diulang)
-xmem load -a antigravity -i feat-auth -i feat-payment-webhook --stdout
+npx xmem load -a antigravity -i feat-auth -i feat-payment-webhook --stdout
 
 # Jalankan Codex CLI langsung (fallback aman ke clipboard/pointer jika biner codex tidak ditemukan)
-xmem load -a codex --run
+npx xmem load -a codex --run
 ```
 
 `load` menerapkan *progressive loading*: seluruh `.xmem/features/*.md` diringkas sebagai indeks 1 baris, sementara isi penuh hanya dimuat untuk fitur yang cocok dengan branch aktif, `linkedFeature`, atau opsi `--include`.
@@ -100,14 +112,14 @@ xmem load -a codex --run
 
 ```bash
 # Gabungkan config, active-context, features, dan decisions ke satu file Markdown
-xmem export
-xmem export --out backup-xmem.md
+npx xmem export
+npx xmem export --out backup-xmem.md
 
 # Hapus active-context.md dan state.json (snapshots & .xmem/features/ tetap aman)
-xmem clear
+npx xmem clear
 
 # Hapus juga arsip di .xmem/local/snapshots/ (.xmem/features/ tetap dipertahankan)
-xmem clear --all --force
+npx xmem clear --all --force
 ```
 
 ---
@@ -174,12 +186,33 @@ xmem/
 
 ---
 
-## Pengembangan & Pengujian
+## Pengembangan Lokal & Pengujian (Kontributor)
+
+Jika melakukan *clone* repositori ini untuk pengembangan lokal:
 
 ```bash
-# Kompilasi TypeScript
+# Pasang devDependencies (typescript & @types/node)
+npm install
+
+# Kompilasi TypeScript (src/ -> dist/)
 npm run build
 
 # Jalankan seluruh unit & integration test (node --test)
 npm test
+
+# Uji CLI langsung dari hasil build atau tautkan secara lokal
+node ./dist/cli.js --help
+npm link
 ```
+
+---
+
+## Kontribusi
+
+Kontribusi sangat terbuka! Untuk panduan lengkap mulai dari **fork**, **clone**, aturan teknis repositori, pengujian lokal, hingga membuat **Pull Request**, silakan ikuti [Panduan Kontributor (`contributor.md`)](contributor.md).
+
+---
+
+## Lisensi
+
+Proyek ini dirilis di bawah [Lisensi MIT](LICENSE).
