@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.xmem/local/
+*.tsbuildinfo
+xmem-export-*.md 

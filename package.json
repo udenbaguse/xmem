@@ -1,0 +1,28 @@
+{
+  "name": "xmem",
+  "version": "0.1.0",
+  "description": "Local-first cross-agent CLI memory handoff tool for Antigravity and Codex",
+  "type": "module",
+  "bin": {
+    "xmem": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "exports": {
+    ".": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "pretest": "tsc -p tsconfig.test.json",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.7.0"
+  }
+}
