@@ -7,7 +7,7 @@ Format mengacu pada prinsip [Keep a Changelog](https://keepachangelog.com/id-ID/
 
 ### Ditambahkan
 - **Inisialisasi proyek TypeScript ESM (*Zero Runtime Dependencies*):**
-  - Konfigurasi `package.json` (`"type": "module"`, `"bin": { "xmem": "./dist/cli.js" }`) tanpa dependensi runtime eksternal, serta `tsconfig.json` dan `tsconfig.test.json` (`NodeNext`, `strict: true`).
+  - Konfigurasi `package.json` untuk paket npm `@udenbaguse/xmem` (`"type": "module"`, `"bin": { "xmem": "./dist/cli.js" }`, `"publishConfig": { "access": "public" }`) tanpa dependensi runtime eksternal, serta `tsconfig.json` dan `tsconfig.test.json` (`NodeNext`, `strict: true`).
   - Kontrak tipe data lengkap di `src/types.ts` dan aturan repositori di `AGENTS.md`.
 - **Modul Inti (`src/core/`):**
   - `paths.ts`: Resolver direktori `.xmem/`, `slugifyFeature()`, estimator token deterministik (`Math.ceil(text.length / 4)`), normalisasi *line ending* (`\r\n` → `\n`), dan utilitas path lintas OS.

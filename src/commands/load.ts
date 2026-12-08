@@ -155,7 +155,7 @@ export async function runLoad(
     "## Handoff Instructions",
     `1. Continue directly from **Fokus Saat Ini** above without repeating completed steps.`,
     `2. Respect existing decisions and key files listed for the active feature.`,
-    `3. Before switching agents or reaching limits, run \`npx xmem save -a ${adapter.name}\`.`
+    `3. Before switching agents or reaching limits, run \`npx @udenbaguse/xmem save -a ${adapter.name}\`.`
   );
 
   const handoffPrompt = `${sections.join("\n").trimEnd()}\n`;

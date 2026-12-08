@@ -1,5 +1,5 @@
 {
-  "name": "xmem",
+  "name": "@udenbaguse/xmem",
   "version": "0.1.0",
   "description": "Local-first cross-agent CLI memory handoff tool for Antigravity and Codex",
   "keywords": [
@@ -37,6 +37,9 @@
   ],
   "engines": {
     "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "tsc",

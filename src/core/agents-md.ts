@@ -18,7 +18,7 @@ export function buildXmemAgentsBlock(pointer?: AgentsPointerInfo): string {
     "## xmem Cross-Agent Memory Protocol",
     "",
     "- **Before starting work:** Read `.xmem/local/active-context.md` (if present) for the latest session handoff, and check `.xmem/features/` and `.xmem/decisions/` for shared project context.",
-    "- **Proactive checkpointing:** When completing a major subtask or approaching context/rate limits, update `.xmem/local/active-context.md` or run `npx xmem save -a <agent>` so another agent can resume seamlessly.",
+    "- **Proactive checkpointing:** When completing a major subtask or approaching context/rate limits, update `.xmem/local/active-context.md` or run `npx @udenbaguse/xmem save -a <agent>` so another agent can resume seamlessly.",
     "- **Security rule:** Never store API keys, tokens, passwords, or private keys in `.xmem/` files.",
   ];
 

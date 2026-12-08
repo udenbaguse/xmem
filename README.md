@@ -31,36 +31,36 @@
 Tanpa perlu instalasi permanen, cocok untuk proyek apa pun (Node.js maupun non-Node.js):
 
 ```bash
-npx xmem --help
-npx xmem init
+npx @udenbaguse/xmem --help
+npx @udenbaguse/xmem init
 ```
 
 ### 2. Install Global
 Cocok untuk pemakaian pribadi lintas repositori agar bisa mengetik `xmem` langsung tanpa awalan `npx`:
 
 ```bash
-npm install -g xmem
+npm install -g @udenbaguse/xmem
 xmem --help
 ```
 
 ### 3. Install sebagai `devDependencies` (untuk Tim Proyek Node.js)
-Cocok bila tim ingin mengunci versi `xmem` di `package.json` proyek:
+Cocok bila tim ingin mengunci versi `@udenbaguse/xmem` di `package.json` proyek:
 
 ```bash
-npm install -D xmem
-npx xmem init
+npm install -D @udenbaguse/xmem
+npx @udenbaguse/xmem init
 ```
 
 ---
 
 ## Alur Kerja Cepat (*Quick Start*)
 
-> Jika sudah menginstall secara global (`npm install -g xmem`), kamu bisa menyingkat `npx xmem` menjadi `xmem`.
+> Jika sudah menginstall secara global (`npm install -g @udenbaguse/xmem`), kamu bisa menyingkat `npx @udenbaguse/xmem` menjadi `xmem`.
 
 ### 1. Inisialisasi di proyek target
 
 ```bash
-npx xmem init
+npx @udenbaguse/xmem init
 ```
 
 Perintah ini membuat struktur:
@@ -75,18 +75,18 @@ Perintah ini membuat struktur:
 
 ```bash
 # Ekstrak sesi Antigravity + status Git + catatan fokus manual
-npx xmem save -a antigravity -m "Lanjutkan verifikasi HMAC SHA-256"
+npx @udenbaguse/xmem save -a antigravity -m "Lanjutkan verifikasi HMAC SHA-256"
 
 # Simpan konteks sesi Codex sekaligus dokumentasi fitur tim (.xmem/features/<slug>.md)
-npx xmem save -a codex --feature
+npx @udenbaguse/xmem save -a codex --feature
 # atau dengan nama fitur eksplisit:
-npx xmem save -a codex -f payment-webhook -m "Selesaikan validasi signature"
+npx @udenbaguse/xmem save -a codex -f payment-webhook -m "Selesaikan validasi signature"
 ```
 
 ### 3. Cek status memori & *Git drift* (`status`)
 
 ```bash
-npx xmem status
+npx @udenbaguse/xmem status
 ```
 
 Menampilkan branch aktif, `HEAD` commit, waktu & agent penyimpanan terakhir, estimasi token vs `tokenBudget`, status *Git drift* (file berubah/bertambah sejak `save` terakhir), serta daftar fitur di `.xmem/features/`.
@@ -95,16 +95,16 @@ Menampilkan branch aktif, `HEAD` commit, waktu & agent penyimpanan terakhir, est
 
 ```bash
 # Salin handoff prompt ke clipboard sistem secara default
-npx xmem load -a codex
+npx @udenbaguse/xmem load -a codex
 
 # Cetak langsung ke terminal (stdout)
-npx xmem load -a codex --stdout
+npx @udenbaguse/xmem load -a codex --stdout
 
 # Sertakan isi penuh fitur tambahan tertentu (dapat diulang)
-npx xmem load -a antigravity -i feat-auth -i feat-payment-webhook --stdout
+npx @udenbaguse/xmem load -a antigravity -i feat-auth -i feat-payment-webhook --stdout
 
 # Jalankan Codex CLI langsung (fallback aman ke clipboard/pointer jika biner codex tidak ditemukan)
-npx xmem load -a codex --run
+npx @udenbaguse/xmem load -a codex --run
 ```
 
 `load` menerapkan *progressive loading*: seluruh `.xmem/features/*.md` diringkas sebagai indeks 1 baris, sementara isi penuh hanya dimuat untuk fitur yang cocok dengan branch aktif, `linkedFeature`, atau opsi `--include`.
@@ -113,14 +113,14 @@ npx xmem load -a codex --run
 
 ```bash
 # Gabungkan config, active-context, features, dan decisions ke satu file Markdown
-npx xmem export
-npx xmem export --out backup-xmem.md
+npx @udenbaguse/xmem export
+npx @udenbaguse/xmem export --out backup-xmem.md
 
 # Hapus active-context.md dan state.json (snapshots & .xmem/features/ tetap aman)
-npx xmem clear
+npx @udenbaguse/xmem clear
 
 # Hapus juga arsip di .xmem/local/snapshots/ (.xmem/features/ tetap dipertahankan)
-npx xmem clear --all --force
+npx @udenbaguse/xmem clear --all --force
 ```
 
 ---
