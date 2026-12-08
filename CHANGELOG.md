@@ -29,7 +29,9 @@ Format mengacu pada prinsip [Keep a Changelog](https://keepachangelog.com/id-ID/
   - `export`: Ekspor portabel `config.json`, `active-context.md`, `features/`, dan `decisions/` ke satu file Markdown yang tersensor.
   - `clear`: Pembersihan aman state lokal aktif (`--all` untuk ikut menghapus `snapshots/`) tanpa menyentuh `.xmem/features/`.
   - `cli.ts`: Entry point CLI berbasis `node:util` `parseArgs` lengkap dengan `--help`, `--version`, dan `--cwd`.
-- **Dokumentasi & Pengujian Otomatis (`tests/`):**
+- **Dokumentasi, Lisensi & Pengujian Otomatis (`tests/`):**
   - Unit test untuk parser/serializer frontmatter (`tests/frontmatter.test.ts`) dan penyaring rahasia (`tests/redactor.test.ts`).
   - Integration test end-to-end (`tests/workflow.test.ts`) untuk alur `init` → `save` → `status` (*Git drift*) → `load` → `save --feature` → `export` → `clear`, pemangkasan `tokenBudget`, rotasi snapshot, serta fallback non-Git.
-  - Dokumentasi proyek berbahasa Indonesia di `README.md` dan `CHANGELOG.md`.
+  - Dokumentasi proyek berbahasa Indonesia di `README.md`, `CHANGELOG.md`, `contributor.md`, lisensi `LICENSE` (MIT), serta metadata repositori lengkap (`repository`, `homepage`, `bugs`) di `package.json` yang tertaut ke `https://github.com/udenbaguse/xmem`.
+
+[0.1.0]: https://github.com/udenbaguse/xmem/releases/tag/v0.1.0

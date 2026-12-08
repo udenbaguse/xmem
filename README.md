@@ -2,6 +2,7 @@
 
 `xmem` adalah alat baris perintah (CLI) berbasis Node.js & TypeScript ESM yang berjalan 100% lokal tanpa server (*daemon*) dan tanpa *runtime dependency* eksternal untuk menyimpan, meringkas, dan memindahkan konteks pengerjaan proyek antar AI coding agent (**Antigravity** ↔ **Codex**).
 
+> **Repositori:** https://github.com/udenbaguse/xmem · **Issues:** https://github.com/udenbaguse/xmem/issues  
 > Ingin ikut berkontribusi? Lihat alur lengkapnya di [Panduan Kontributor (`contributor.md`)](contributor.md) · Riwayat rilis: [CHANGELOG.md](CHANGELOG.md).
 
 ---
@@ -191,6 +192,10 @@ xmem/
 Jika melakukan *clone* repositori ini untuk pengembangan lokal:
 
 ```bash
+# Clone repositori resmi
+git clone https://github.com/udenbaguse/xmem.git
+cd xmem
+
 # Pasang devDependencies (typescript & @types/node)
 npm install
 
@@ -209,7 +214,7 @@ npm link
 
 ## Kontribusi
 
-Kontribusi sangat terbuka! Untuk panduan lengkap mulai dari **fork**, **clone**, aturan teknis repositori, pengujian lokal, hingga membuat **Pull Request**, silakan ikuti [Panduan Kontributor (`contributor.md`)](contributor.md).
+Kontribusi sangat terbuka! Untuk panduan lengkap mulai dari **fork**, **clone**, aturan teknis repositori, pengujian lokal, hingga membuat **Pull Request** ke repositori [udenbaguse/xmem](https://github.com/udenbaguse/xmem), silakan ikuti [Panduan Kontributor (`contributor.md`)](contributor.md) atau laporkan kendala melalui [GitHub Issues](https://github.com/udenbaguse/xmem/issues).
 
 ---
 
